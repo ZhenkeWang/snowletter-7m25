@@ -1,0 +1,124 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>圣诞来信 · Merry Christmas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ffe4af;background:#030815;font-family:"Microsoft YaHei",sans-serif;text-align:center;overflow:hidden}
+main{height:100dvh;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse at 50% 43%,#114450 0%,#092234 38%,#040e20 71%,#020612)}
+canvas,section,form,#flash{position:absolute;inset:0;width:100%;height:100%}
+canvas{pointer-events:none}
+form,section{display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .7s,transform 1s cubic-bezier(.3,0,.14,1),filter .8s}
+form{--u:min(1vw,1.18vh,9px);padding-bottom:3vh}
+.art{font-family:"Edwardian Script ITC","Snell Roundhand","Brush Script MT","STXingkai","KaiTi",cursive;font-weight:400;margin:0;color:#ffdfa2;background:linear-gradient(170deg,#e4a759 10%,#fff5cf 40%,#ffda93 62%,#e9a354);background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 14px #ffc76344);white-space:nowrap;padding:0 .19em;line-height:1.35}
+h1{font-size:min(15vw,13vh,120px);transform:translateX(-1.5%)}
+#letter{width:min(42vw,29vh,250px);overflow:visible;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 10px 18px #0006)}
+@keyframes float{50%{transform:translateY(-8px) rotate(-2deg)}}
+label{font-size:clamp(14px,2.2vh,18px);font-family:"STKaiti","KaiTi",serif;letter-spacing:.24em;margin:1vh 0 4.4vh;color:#ffebc7}
+input,button{font:inherit;text-align:center;letter-spacing:.13em;border-radius:40px;width:min(77vw,338px);height:clamp(43px,6.6vh,56px);outline-offset:4px;outline-color:#ffe3a6}
+input{color:#fff4d6;background:#020e1e88;border:1px solid #fdd98d88;caret-color:#ffe3a6;box-shadow:inset 0 2px 16px #0002}
+input::placeholder{color:#c5d4d6b8;font-size:14px}
+button{cursor:pointer;background:linear-gradient(110deg,#d89946,#ffe4a7 42%,#efbc6b);color:#45270e;border:1px solid #ffe1a8;box-shadow:0 5px 26px #ffc47426;margin-top:17px;font-weight:600;transition:filter .3s,transform .3s}
+button:hover{filter:brightness(1.13);transform:translateY(-2px)}
+section{opacity:0;transform:scale(.75);pointer-events:none;transition-duration:1.5s;--w:min(96vw,68vh)}
+.fir{width:var(--w);aspect-ratio:900/1120;display:block;mask-image:linear-gradient(transparent,#000 5%,#000 80%,transparent 86%);margin-bottom:calc(var(--w)* -.19)}
+.tree{mask-image:linear-gradient(90deg,transparent,black 10%,black 90%,transparent);mix-blend-mode:lighten}
+#who{font-size:calc(var(--w)*.106);line-height:1.5}
+#who.cn{font-family:"STXingkai","华文行楷","KaiTi",cursive;letter-spacing:.08em;font-size:calc(var(--w)*.09)}
+h2{font-size:calc(var(--w)*.147);transform:translateX(-1.5%);line-height:1.1!important}
+.greet{opacity:0;transform:translateY(24px);transition:.85s ease 1.05s;display:grid;justify-items:center}
+#back{position:absolute;right:18px;bottom:14px;font-size:13px;color:#ffe6b8b0;background:none;border:0;box-shadow:none;height:32px;width:auto;font-weight:400}
+.open form{opacity:0;transform:scale(1.25);filter:blur(9px);pointer-events:none}
+.open section,.open .greet{opacity:1;transform:none;pointer-events:auto}
+.open section{transition-delay:.35s}
+#flash{opacity:0;background:radial-gradient(circle,#fff7cf,#ffc46c44 34%,transparent 68%);pointer-events:none}
+.open #flash{animation:burst 1.35s both}
+@keyframes burst{0%{opacity:0;transform:scale(.25)}40%{opacity:.84}100%{opacity:0;transform:scale(1.6)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+main{height:100vh;height:100dvh}
+.script{display:block;width:4.9em;margin:.18em auto}
+h2 .script{width:5.35em;margin:.08em auto}
+.fir{-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 80%,transparent 86%)}
+.tree{-webkit-mask-image:linear-gradient(90deg,transparent,black 10%,black 90%,transparent)}
+#who{font-style:italic;font-family:"Edwardian Script ITC","Snell Roundhand","Kaiti SC",serif}
+#who.cn{font-family:"STXingkai","Kaiti SC","STKaiti","KaiTi",serif;font-style:normal}
+body{height:100%;position:relative}html{height:100%;overflow:hidden}
+</style>
+<main>
+<canvas id="sky"></canvas>
+<form><svg id="letter" viewBox="0 0 240 166">
+<defs>
+<linearGradient id="red" x2=".3" y2="1"><stop stop-color="#ff6b50"/><stop offset=".5" stop-color="#c6262e"/><stop offset="1" stop-color="#761022"/></linearGradient>
+<linearGradient id="gold"><stop stop-color="#cf832a"/><stop offset=".46" stop-color="#fff4b0"/><stop offset="1" stop-color="#e89d48"/></linearGradient>
+<g id="pine" stroke="#84b89b" stroke-width="2" stroke-linecap="round"><path d="M77 96L4 38M57 79L34 73M52 76L50 53M39 66L14 59M34 61L32 39M22 53L5 50M20 51L18 33"/><path stroke="#318369" stroke-width="3" d="M60 82L12 26M44 63L38 27M42 60L13 41M53 75L20 64M52 72L48 44"/></g>
+<path id="spark" fill="#ffdf91" d="M0 -13Q1 -1 8 0Q1 1 0 13Q-1 1 -8 0Q-1 -1 0 -13"/>
+</defs>
+<use href="#pine"/><use href="#pine" transform="translate(240) scale(-1 1)"/>
+<use href="#spark" x="69" y="19"/><use href="#spark" x="181" y="35"/><use href="#spark" x="216" y="112"/>
+<g stroke="url(#gold)" stroke-width="1.5" stroke-linejoin="round">
+<path fill="#711024" d="M37 71L114 13Q120 9 126 13L203 71V161H37Z"/>
+<rect x="53" y="42" width="134" height="94" fill="#ffedc8" rx="4" transform="rotate(-6 120 90)"/>
+<path fill="url(#red)" d="M37 71L120 121L203 71V157Q203 162 198 162H42Q37 162 37 157Z"/>
+<path fill="url(#red)" d="M38 160L114 106Q120 102 126 106L202 160Z"/>
+<circle cx="120" cy="111" r="19" fill="url(#gold)"/><circle cx="120" cy="111" r="15" fill="#ac1b25"/>
+</g><path fill="#cc942c" d="M120 50L124 62L137 62L127 70L131 83L120 75L109 83L113 70L103 62L116 62Z"/>
+<use href="#spark" x="120" y="111"/>
+</svg>
+<h1 class="art"><img class="script" src="title.png" alt="Merry Christmas"></h1>
+<label for="name">有一封圣诞来信等你开启</label>
+<input id="name" maxlength="24" required pattern=".*\S.*" placeholder="请输入你的名字" autocomplete="off" aria-label="你的名字">
+<button>拆开来信　✧</button></form>
+<section inert><div class="tree"><img class="fir" src="tree.gif" alt="灯光闪烁的圣诞树"></div><div class="greet"><div id="who" class="art"></div><h2 class="art"><img class="script" src="title.png" alt="Merry Christmas"></h2></div><button id="back">换个名字</button></section>
+<canvas id="snow"></canvas><div id="flash"></div></main>
+<script>
+const $=s=>document.querySelector(s),form=$('form'),page=$('section'),video=$('video'),who=$('#who'),input=$('input'),sky=$('#sky'),snow=$('#snow'),ctx=snow.getContext('2d'),bg=sky.getContext('2d')
+let w,h,start=-1e4
+function fit(){
+ who.style.fontSize=''
+ let limit=Math.min(.85*w,.61*h)
+ if(who.offsetWidth>limit)who.style.fontSize=parseFloat(getComputedStyle(who).fontSize)*limit/who.offsetWidth+'px'
+}
+form.onsubmit=e=>{
+ e.preventDefault();let name=input.value.trim();if(!name)return
+ who.textContent=name;who.classList.toggle('cn',/[\u3400-\u9fff]/.test(name))
+ input.blur();fit();start=performance.now();document.body.classList.add('open');form.inert=true;page.inert=false
+}
+$('#back').onclick=()=>{document.body.classList.remove('open');form.inert=false;page.inert=true;input.select()}
+const rnd=Math.random,pi=Math.PI,flakes=Array.from({length:220},()=>[rnd(),rnd(),rnd(),rnd()*6.28])
+function circle(c,x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,pi*2);c.fill()}
+function resize(){
+ w=innerWidth;h=innerHeight;fit()
+ for(let c of [sky,snow]){let scale=Math.min(devicePixelRatio,2);c.width=w*scale;c.height=h*scale;c.getContext('2d').scale(scale,scale)}
+ for(let i=0;i<w*h/950;i++){
+ let x=rnd()*w,y=rnd()*h,r=rnd()**4*1.3+.25
+ bg.globalAlpha=rnd()*.68;circle(bg,x,y,r,i%3?'#caeaff':'#ffdf8b')
+ if(i%9==0){bg.globalAlpha*=.12;circle(bg,x,y,4+rnd()*12,'#f7ca7c')}
+ }
+ bg.globalAlpha=1
+ let u=Math.min(w/1100,h/770,1.5)
+ for(let side of [0,1]){
+ bg.save();if(side){bg.translate(w,0);bg.scale(-1,1)}
+ for(let i=0;i<4;i++){
+ let x=w*[.048,.115,.18,.254][i],y=h*([.14,.29,.095,.18][i]+(side?[.08,-.09,.07,-.09][i]:0)),r=u*[14,25,10,18][i]
+ bg.fillStyle='#efd18c99';bg.fillRect(x,0,1,y)
+ if(i==1||i==2){
+ let g=bg.createRadialGradient(x-r*.36,y-r*.42,0,x,y,r)
+ ;(i==1?['#ffdda7','#e93f31','#9c0b21','#4e091d','#d65835']:['#fff','#ffdc88','#b57427','#7b4018','#f9c565']).forEach((s,j)=>g.addColorStop([0,.22,.59,.91,1][j],s))
+ circle(bg,x,y,r,g);bg.fillStyle='#ecc073';bg.fillRect(x-.22*r,y-r*1.15,.44*r,r*.21)
+ bg.strokeStyle='#ffe198ac';bg.beginPath();bg.ellipse(x,y,r*.97,r*.22,.28,0,pi);bg.stroke()
+ }else{
+ bg.fillStyle='#ffdf93';bg.shadowBlur=18;bg.shadowColor='#ffb045';bg.beginPath()
+ for(let k=0;k<10;k++){let a=k*pi/5,b=k%2?r*.43:r;bg.lineTo(x+b*Math.sin(a),y-b*Math.cos(a))}
+ bg.closePath();bg.fill();bg.shadowBlur=0
+ }}
+ bg.restore()}
+}
+function draw(now){
+ let t=now/1000,b=Math.min(1,(now-start)/1600)
+ ctx.clearRect(0,0,w,h)
+ for(let [x,y,r,p] of flakes){
+ let X=x*w+Math.sin(t*.5+p)*14,Y=(y*h+t*(7+22*r))%h
+ ctx.globalAlpha=(.35+.25*Math.sin(p+t))*(Math.abs(X-w/2)<180?.48:1)
+ circle(ctx,X,Y,.4+r*r*1.9,'#fff')
+ if(b<1){ctx.globalAlpha=Math.sin(pi*b);let d=(w+h)*.53*b*b*r;circle(ctx,w/2+Math.cos(p)*d,h*.49+Math.sin(p)*d,2*r,'#ffe8ad')}
+ }
+ requestAnimationFrame(draw)
+}
+onresize=resize;resize();requestAnimationFrame(draw)
+</script></html>
