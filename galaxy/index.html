@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>一棵为你亮起的圣诞树</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#040710;color:#ffeac3;text-align:center;font:16px "STKaiti","KaiTi",serif;overflow:hidden}
+canvas,#cover,#fallback{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#fallback{object-fit:contain}#fx{pointer-events:none;z-index:3}
+#cover{background:radial-gradient(ellipse at 50% 46%,#39223799,#0e0a1aeb 62%,#050612);display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:5;transition:opacity 1s,transform 1.35s,filter 1s}
+body.open #cover{opacity:0;pointer-events:none;transform:scale(1.35);filter:blur(10px)}
+#sky{opacity:.85;position:absolute;inset:0;background:radial-gradient(1.3px 1.3px at 10px 45px,#ffe5aa,transparent) 0 0/91px 137px,radial-gradient(1.6px 1.6px at 50px 21px,#ffeff9,transparent) 0 0/159px 107px,radial-gradient(2px 2px at 24px 50px,#ffca81,transparent) 0 0/227px 183px;animation:drift 22s linear infinite;pointer-events:none}
+@keyframes drift{to{background-position:0 137px,0 107px,0 183px}}
+.star{font-size:min(14vh,24vw);line-height:1;color:#fff7ce;text-shadow:0 0 20px #ffc173,0 0 65px #ff9a43;animation:pulse 2s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(.84);opacity:.78}}
+.script{width:min(79vw,470px);margin:24px 0;filter:drop-shadow(0 0 15px #ffc0754d)}
+input,button,a{font:inherit;color:inherit;letter-spacing:.08em;text-decoration:none}
+button,input,nav a{background:#100e1b99;border:1px solid #f7cd8d65;border-radius:40px;padding:11px 18px;cursor:pointer}
+button:hover,nav a:hover{border-color:#ffdf99}
+input{cursor:text;text-align:center;color:#fff;background:#07061077;outline-color:wheat}
+input::placeholder{color:#deccbe}
+#cover button,#cover input{width:min(73vw,284px);margin-top:16px;height:49px}
+#cover button,dialog button:first-of-type{background:linear-gradient(117deg,#e5b779,#fff1cb,#dfae72);color:#3e2432}
+#intro{letter-spacing:.14em;margin:0 18px 15px;line-height:1.6}
+header,nav,footer{position:fixed;left:0;width:100%;opacity:0;transition:opacity 1.1s;pointer-events:none}
+header{top:max(3vh,env(safe-area-inset-top));text-shadow:0 2px 10px black}
+header img{width:min(58vw,265px);display:block;margin:6px auto}
+#to{font-size:clamp(22px,3.7vh,40px);font-family:"Edwardian Script ITC","STXingkai","Kaiti SC","KaiTi",serif;overflow-wrap:anywhere}
+#note{font-size:clamp(15px,2vh,22px);margin:6px auto;width:min(90vw,700px);line-height:1.5;overflow-wrap:anywhere}
+nav{bottom:calc(43px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 8px}
+nav>*{font-size:14px;padding:9px 13px;backdrop-filter:blur(10px)}
+footer{bottom:calc(10px + env(safe-area-inset-bottom));font:12px sans-serif;color:#ded1c1}
+.open nav,.open footer,.ready header{opacity:1}.open nav,.open footer{pointer-events:auto}
+.finale header{opacity:0}
+dialog{background:#171121;color:wheat;border:1px solid #aa8c67;border-radius:22px;width:min(92vw,420px);padding:25px}
+dialog::backdrop{background:#000a}dialog input{width:100%;margin-bottom:15px}dialog p{font-size:14px}dialog button{font-size:15px;margin:5px}
+@media(max-height:540px){header{left:2%;width:30%;top:8%}header img{width:90%}nav{width:24%;left:auto;right:1%;bottom:16%}.star{display:none}.script{margin:4px;width:48vh}#intro{margin:0}}
+#player{position:fixed;bottom:calc(97px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#151020eb;border:1px solid #fedb9455;padding:10px;border-radius:18px;width:min(94vw,400px);z-index:6}
+#player iframe{width:100%;height:175px;border:none;border-radius:12px}
+#player button,#player a{font-size:14px;margin:3px 8px;padding:6px 14px}
+@media(max-height:540px){#player{bottom:6px}}
+</style>  <script type="module" crossorigin src="./assets/index-B1wjRyyv.js"></script>
+</head><body>
+<canvas id="scene"></canvas><img id="fallback" hidden alt="圣诞树"><canvas id="fx" hidden></canvas>
+<header><div id="to"></div><img src="./title.png" alt="Merry Christmas"><div id="note"></div></header>
+<nav><button id="theme">换色</button><button id="show">烟花</button><button id="music">♫ Mistletoe</button><button id="share">分享</button></nav>
+<aside id="player" hidden><iframe title="Justin Bieber · Mistletoe" allow="autoplay *; encrypted-media *" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe><a href="https://music.163.com/song?id=18638058" target="_blank" rel="noopener noreferrer">网易云音乐 ↗</a><button id="hide">收起播放器</button></aside><footer><a href="https://github.com/zwxll/galaxy-christmas-tree" target="_blank" rel="noopener noreferrer">原作 zwxll · 星河粒子圣诞树 · 抖音 Vvxxx1223</a></footer>
+<form id="cover"><div id="sky"></div><div class="star">✦</div><img class="script" alt="Merry Christmas" src="./title.png"><div id="intro">这片星光，等你来点亮</div><input id="name" aria-label="名字" maxlength="16" placeholder="输入你的名字" autocomplete="off"><button>点亮圣诞树</button></form>
+<dialog><h2>写一份圣诞祝福</h2><input id="recipient" maxlength="16" placeholder="收件人昵称" aria-label="收件人昵称"><input id="wish" maxlength="48" aria-label="祝福语" placeholder="祝福语"><input id="url" readonly aria-label="专属链接"><p id="tip">拿到链接的人都能看到昵称和祝福。</p><button id="copy">复制专属链接</button><button id="close">关闭</button></dialog></body></html>
