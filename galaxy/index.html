@@ -31,15 +31,37 @@ footer{bottom:calc(10px + env(safe-area-inset-bottom));font:12px sans-serif;colo
 dialog{background:#171121;color:wheat;border:1px solid #aa8c67;border-radius:22px;width:min(92vw,420px);padding:25px}
 dialog::backdrop{background:#000a}dialog input{width:100%;margin-bottom:15px}dialog p{font-size:14px}dialog button{font-size:15px;margin:5px}
 @media(max-height:540px){header{left:2%;width:30%;top:8%}header img{width:90%}nav{width:24%;left:auto;right:1%;bottom:16%}.star{display:none}.script{margin:4px;width:48vh}#intro{margin:0}}
-#player{position:fixed;bottom:calc(97px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#151020eb;border:1px solid #fedb9455;padding:10px;border-radius:18px;width:min(94vw,400px);z-index:6}
-#player iframe{width:100%;height:175px;border:none;border-radius:12px}
-#player button,#player a{font-size:14px;margin:3px 8px;padding:6px 14px}
-@media(max-height:540px){#player{bottom:6px}}
-</style>  <script type="module" crossorigin src="./assets/index-B1wjRyyv.js"></script>
+@media(max-width:370px){nav{gap:5px}nav button{padding:9px 10px;font-size:13px}}
+#music[aria-pressed=true]{color:#fff4ca;border-color:#ffce8a;background:#51304599}
+dialog{padding:20px;max-height:94dvh;overflow:auto;color:#ffebc8;background:linear-gradient(160deg,#29182b,#0d0c1a 72%);box-shadow:0 20px 80px #000b}
+dialog::backdrop{backdrop-filter:blur(6px)}#qt{font-size:21px;font-weight:400;letter-spacing:.12em;margin:3px 0 17px;outline:none}
+#close{position:absolute;top:6px;right:6px;background:none;border:0;color:wheat;font:24px Arial;padding:5px 10px}
+label{display:flex;align-items:center;gap:10px;margin:9px 0;font:14px sans-serif;white-space:nowrap}
+dialog input,textarea{min-width:0;width:100%;padding:9px 10px;text-align:left;border-radius:9px;margin:0;font:16px/1.4 serif;color:#fff2de;letter-spacing:0;background:#06061088;border:1px solid #ffdcac44;resize:none;outline-color:#ffdcac}
+#qr{width:min(58vw,30vh,232px);display:block;margin:15px auto 0;border-radius:9px;image-rendering:pixelated}
+#tip{margin:10px 0;color:#ffe2b0}#url{font:12px sans-serif;color:#dacfd7;padding:7px;cursor:text}
+.actions{display:flex;gap:10px;margin-top:12px}.actions button{flex:1;margin:0;padding:11px 4px;letter-spacing:.03em}
+#save{color:#381b22;background:linear-gradient(115deg,#e4b16e,#ffedc8)}
+#poster{border:none;background:none;padding:7px 10px;color:#ffd899;font-size:14px}
+small{display:block;font:12px/1.5 sans-serif;color:#cfbdc8}
+@media(max-width:400px){nav{gap:5px}nav button{padding:9px 9px;font-size:13px}}
+#audioHint{position:fixed;bottom:calc(95px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;font:14px sans-serif;background:#120c1deb;padding:9px 15px;border-radius:14px;color:#ffebc8;pointer-events:none}
+#music{min-width:72px}
+</style>  <script type="module" crossorigin src="./assets/index-CkGywlmD.js"></script>
 </head><body>
 <canvas id="scene"></canvas><img id="fallback" hidden alt="圣诞树"><canvas id="fx" hidden></canvas>
 <header><div id="to"></div><img src="./title.png" alt="Merry Christmas"><div id="note"></div></header>
-<nav><button id="theme">换色</button><button id="show">烟花</button><button id="music">♫ Mistletoe</button><button id="share">分享</button></nav>
-<aside id="player" hidden><iframe title="Justin Bieber · Mistletoe" allow="autoplay *; encrypted-media *" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe><a href="https://music.163.com/song?id=18638058" target="_blank" rel="noopener noreferrer">网易云音乐 ↗</a><button id="hide">收起播放器</button></aside><footer><a href="https://github.com/zwxll/galaxy-christmas-tree" target="_blank" rel="noopener noreferrer">原作 zwxll · 星河粒子圣诞树 · 抖音 Vvxxx1223</a></footer>
-<form id="cover"><div id="sky"></div><div class="star">✦</div><img class="script" alt="Merry Christmas" src="./title.png"><div id="intro">这片星光，等你来点亮</div><input id="name" aria-label="名字" maxlength="16" placeholder="输入你的名字" autocomplete="off"><button>点亮圣诞树</button></form>
-<dialog><h2>写一份圣诞祝福</h2><input id="recipient" maxlength="16" placeholder="收件人昵称" aria-label="收件人昵称"><input id="wish" maxlength="48" aria-label="祝福语" placeholder="祝福语"><input id="url" readonly aria-label="专属链接"><p id="tip">拿到链接的人都能看到昵称和祝福。</p><button id="copy">复制专属链接</button><button id="close">关闭</button></dialog></body></html>
+<nav><button id="theme">换色</button><button id="show">烟花</button><button id="music" title="Justin Bieber · Mistletoe">♫ 播放</button><button id="share">二维码分享</button></nav>
+<audio id="song" src="./mistletoe.mp3" loop playsinline webkit-playsinline preload="auto"></audio><div id="audioHint" role="status" hidden></div><footer><a href="https://github.com/zwxll/galaxy-christmas-tree" target="_blank" rel="noopener noreferrer">原作 zwxll · 星河粒子圣诞树 · 抖音 Vvxxx1223</a></footer>
+<form id="cover"><div id="sky"></div><div class="star">✦</div><img class="script" alt="Merry Christmas" src="./title.png"><div id="intro">这片星光，等你来点亮</div><input id="name" aria-label="名字" maxlength="16" placeholder="输入你的名字" autocomplete="off"><button>点亮圣诞树</button><span style="font-size:14px;letter-spacing:.05em;margin-top:18px;color:#edd3af">♫ Mistletoe · Justin Bieber</span></form>
+<dialog aria-labelledby="qt"><h2 id="qt" tabindex="-1" autofocus>分享圣诞祝福</h2>
+<button id="close" aria-label="关闭">×</button>
+<label>送给<input id="recipient" maxlength="16" placeholder="留空让对方自己填名字"></label>
+<label>祝福<textarea rows="2" id="wish" maxlength="48" placeholder="写下你的圣诞心愿"></textarea></label>
+<img id="qr" alt="微信扫一扫，打开专属圣诞树">
+<p id="tip" role="status">微信扫一扫，或长按识别二维码</p>
+<input id="url" readonly aria-label="专属链接">
+<div class="actions"><button id="save">保存二维码</button><button id="copy">复制链接</button></div>
+<button id="poster">✦ 保存圣诞海报</button>
+<small>收到链接的人都能看到昵称和祝福。</small>
+</dialog></body></html>
